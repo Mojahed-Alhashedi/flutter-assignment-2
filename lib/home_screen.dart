@@ -10,15 +10,28 @@ const int newOrdersCount = 32;
 const String recentOrderTitle = "Order #5124 Completed";
 const String recentOrderSubtitle = "Table 5 - \$45.50";
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
   @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  int selectedIndex = 0;
+
+  @override
+
   Widget build(BuildContext context) {
+
     return Scaffold(
       backgroundColor: Color(0xFFF4F5F7),
       drawer: buildDrawer(userName),
-      bottomNavigationBar: buildBottomBar(),
+      bottomNavigationBar: buildBottomBar(selectedIndex, (index) {
+        setState(() {
+          selectedIndex = index;
+        });
+      }),
       body: SafeArea(
         child: ListView(
           padding: EdgeInsets.all(20),
@@ -91,3 +104,6 @@ class HomeScreen extends StatelessWidget {
     );
   }
 }
+
+    
+
