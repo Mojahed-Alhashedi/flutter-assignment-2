@@ -4,6 +4,11 @@ import 'drawer.dart';
 import 'widgets.dart';
 
 const String userName ="Mojahed Alhasedi";
+const String appTitle = "Point of Sale";
+const String revenueValue  = "\$1,250";
+const int newOrdersCount = 32;
+const String recentOrderTitle = "Order #5124 Completed";
+const String recentOrderSubtitle = "Table 5 - \$45.50";
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -29,7 +34,7 @@ class HomeScreen extends StatelessWidget {
                     onPressed: () => Scaffold.of(context).openDrawer(),
                   ),
                 ),
-                Text('Point of Sale',
+                Text(appTitle,
                     style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
                 CircleAvatar(
                   radius: 24,
@@ -47,9 +52,9 @@ class HomeScreen extends StatelessWidget {
             // Revenue and orders cards
             Row(
               children: [
-                statCard(Icons.attach_money, 'Revenue', '\$1,250', Colors.teal),
+                statCard(Icons.attach_money, 'Revenue', revenueValue, Colors.teal),
                 SizedBox(width: 16),
-                statCard(Icons.shopping_bag_outlined, 'New Orders', '32', Colors.orange),
+                statCard(Icons.shopping_bag_outlined, 'New Orders', newOrdersCount.toString(), Colors.orange),
               ],
             ),
             SizedBox(height: 28),
@@ -65,6 +70,7 @@ class HomeScreen extends StatelessWidget {
                     menuCard(Icons.table_restaurant_outlined, 'Tables'),
                     menuCard(Icons.point_of_sale_outlined, 'Cashier'),
                     menuCard(Icons.receipt_long_outlined, 'Orders'),
+                    menuCard(Icons.help_outline, 'Help'),
                     menuCard(Icons.assessment_outlined, 'Reports'),
                     menuCard(Icons.settings_outlined, 'Settings'),
                   ],
@@ -76,7 +82,7 @@ class HomeScreen extends StatelessWidget {
             sectionTitle('Recent Activity'),
             SizedBox(height: 14),
             activityCard(Icons.receipt_long_outlined,
-                'Order #5124 Completed', 'Table 5 - \$45.50'),
+                recentOrderTitle, recentOrderSubtitle),
             activityCard(Icons.person_add_alt_outlined,
                 'New Customer Registered', 'Just now'),
           ],

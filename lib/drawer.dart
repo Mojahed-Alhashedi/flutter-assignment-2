@@ -8,7 +8,7 @@ Widget buildDrawer(String userName) {
       children: [
         Container(
           color: Colors.deepPurple,
-          padding: EdgeInsets.fromLTRB(20, 55, 20, 25),
+          padding: EdgeInsets.fromLTRB(10, 55, 20, 25),
           child: Row(
             children: [
               CircleAvatar(
@@ -21,13 +21,21 @@ Widget buildDrawer(String userName) {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(userName,
+                    Text(
+                      userName,
                       maxLines: 1,
-                        style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold)),
-                    Text('View Profile', style: TextStyle(color: Colors.white70)),
+                      softWrap: false,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    Text(
+                      'View Profile',
+                      style: TextStyle(color: Colors.white70),
+                    ),
                   ],
                 ),
               ),

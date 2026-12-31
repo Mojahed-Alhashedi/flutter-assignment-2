@@ -2,7 +2,25 @@ import 'package:flutter/material.dart';
 
 // Small reusable pieces: write once, use many times
 Widget sectionTitle(String text) {
-  return Text(text, style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold));
+  return Text(
+    text,
+    style: TextStyle(
+      fontSize: 23,
+      fontWeight: FontWeight.bold,
+      color: const Color.fromARGB(150, 103, 58, 183),
+      shadows: [
+        Shadow(
+          color: Colors.black.withOpacity(0.5),
+          offset: Offset(1, 1.5),
+          blurRadius: 0,
+        ),
+      ],
+      
+      fontStyle: FontStyle.italic,
+      letterSpacing: 1.2,
+      fontFamily: 'Roboto',
+    ),
+  );
 }
 
 Widget statCard(IconData icon, String title, String value, Color color) {
@@ -19,9 +37,22 @@ Widget statCard(IconData icon, String title, String value, Color color) {
           Icon(icon, color: Colors.white, size: 34),
           SizedBox(height: 18),
           Text(title, style: TextStyle(color: Colors.white70)),
-          Text(value,
-              style: TextStyle(
-                  color: Colors.white, fontSize: 26, fontWeight: FontWeight.bold)),
+          Text(
+            value,
+            style: TextStyle(
+              color: Colors.white,
+              
+              shadows: [
+                Shadow(
+                  color: Colors.black.withOpacity(0.5),
+                  offset: Offset(1, 1.5),
+                  blurRadius: 0,
+                ),
+              ],
+              fontSize: 26,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
         ],
       ),
     ),
